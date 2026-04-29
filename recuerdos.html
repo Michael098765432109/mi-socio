@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuerdos - Fiesta de cumpleaños</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="confetti"></div>
+  <div class="container">
+    <header>
+      <h1>Recuerdos</h1>
+      <p>Guarda tus mejores momentos en esta página de recuerdos con fotos especiales.</p>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="como-nos-conocimos.html">Cómo nos conocimos</a>
+        <a href="poemas.html">Poemas</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Galería de recuerdos</h2>
+      <p>Estos recuadros muestran imágenes guardadas de la celebración. Puedes cambiar las fotos con cualquier imagen nueva en la carpeta <code>imagenes</code>.</p>
+      <p class="section-note">La página está lista para adaptarse a una colección más grande de momentos especiales.</p>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Recuerdo 1</h3>
+        <img src="imagenes/m1.jpg" alt="Recuerdo de cumpleaños 1">
+        <p>no sabria explicar.</p>
+      </article>
+      <article class="card">
+        <h3>Recuerdo 2</h3>
+        <img src="imagenes/m2.jpeg" alt="Recuerdo de cumpleaños 2">
+        <p>tu lado mas femenino bro.</p>
+      </article>
+      <article class="card">
+        <h3>Recuerdo 3</h3>
+        <img src="imagenes/m3.jpg" alt="Recuerdo de cumpleaños 3">
+        <p>partes de nuestras locuras.</p>
+      </article>
+    </div>
+  </div>
+  <script src="animaciones.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Crear elemento audio si no existe
+      let audio = document.querySelector('#global-audio');
+      if (!audio) {
+        audio = document.createElement('audio');
+        audio.id = 'global-audio';
+        audio.src = 'Mägo de Oz - Hoy Toca Ser Feliz - Letra.mp3';
+        audio.loop = true;
+        audio.volume = 0.5;
+        document.body.appendChild(audio);
+      }
+
+      // Restaurar tiempo si existe
+      const savedTime = localStorage.getItem('musicTime');
+      if (savedTime) {
+        audio.currentTime = parseFloat(savedTime);
+      }
+
+      // Guardar tiempo periódicamente
+      audio.addEventListener('timeupdate', () => {
+        if (!audio.paused) {
+          localStorage.setItem('musicTime', audio.currentTime);
+        }
+      });
+
+      // Verificar estado guardado
+      const musicPlaying = localStorage.getItem('musicPlaying') === 'true';
+      if (musicPlaying) {
+        audio.play().catch(e => console.log('Error reproduciendo:', e));
+      }
+    });
+  </script>
+</body>
+</html>

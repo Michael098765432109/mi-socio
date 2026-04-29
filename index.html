@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página para mi socio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="confetti"></div>
+  <div class="container">
+    <header>
+      <h1>Página dedicada a mi socio</h1>
+      <p>Un espacio especial creado con cariño para celebrar momentos inolvidables juntos.</p>
+      <nav>
+        <a href="como-nos-conocimos.html">Cómo nos conocimos</a>
+        <a href="poemas.html">Poemas</a>
+        <a href="recuerdos.html">Recuerdos</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Explora y descubre</h2>
+      <img src="imagenes/inicio.jpg" alt="Imagen especial para mi socio" style="max-width: 200px; border-radius: 20px; margin: 20px auto; display: block; box-shadow: 0 0 20px rgba(57, 177, 127, 0.3);">
+      <button id="music-toggle" class="music-button">▶️ Reproducir Música</button>
+      <p>Esta página está hecha especialmente para ti, socio. Navega por las secciones y encuentra sorpresas personalizadas.</p>
+      <p class="section-note">Cada rincón tiene algo pensado para nuestros momentos juntos.</p>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Cómo nos conocimos</h3>
+        <p>La historia de cómo pasaste de ser un desconocido a ser mi hermano.</p>
+      </article>
+      <article class="card">
+        <h3>Poemas</h3>
+        <p>Versos dedicados a nuestra amistad y aventuras compartidas.</p>
+      </article>
+      <article class="card">
+        <h3>Recuerdos</h3>
+        <p>Momentos capturados que guardan nuestras mejores historias.</p>
+      </article>
+    </div>
+
+    <footer>
+      <p>Creado con cariño para ti, mi socio. ¡Disfruta cada página!</p>
+    </footer>
+  </div>
+  <script src="animaciones.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const musicToggle = document.getElementById('music-toggle');
+      if (!musicToggle) return;
+
+      // Crear elemento audio si no existe
+      let audio = document.querySelector('#global-audio');
+      if (!audio) {
+        audio = document.createElement('audio');
+        audio.id = 'global-audio';
+        audio.src = 'Mägo de Oz - Hoy Toca Ser Feliz - Letra.mp3';
+        audio.loop = true;
+        audio.volume = 0.5;
+        document.body.appendChild(audio);
+      }
+
+      // Función para actualizar el botón
+      function updateButton() {
+        if (audio.paused) {
+          musicToggle.textContent = '▶️ Reproducir Música';
+        } else {
+          musicToggle.textContent = '⏸️ Pausar Música';
+        }
+      }
+
+      // Restaurar tiempo si existe
+      const savedTime = localStorage.getItem('musicTime');
+      if (savedTime) {
+        audio.currentTime = parseFloat(savedTime);
+      }
+
+      // Guardar tiempo periódicamente
+      audio.addEventListener('timeupdate', () => {
+        if (!audio.paused) {
+          localStorage.setItem('musicTime', audio.currentTime);
+        }
+      });
+
+      // Evento click del botón
+      musicToggle.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().catch(e => console.log('Error reproduciendo:', e));
+        } else {
+          audio.pause();
+        }
+        updateButton();
+        localStorage.setItem('musicPlaying', !audio.paused);
+      });
+
+      // Verificar estado guardado
+      const musicPlaying = localStorage.getItem('musicPlaying') === 'true';
+      if (musicPlaying) {
+        audio.play().catch(e => console.log('Error reproduciendo:', e));
+      }
+      updateButton();
+
+      // Actualizar botón cuando cambie el estado del audio
+      audio.addEventListener('play', updateButton);
+      audio.addEventListener('pause', updateButton);
+    });
+  </script>
+</body>
+</html>

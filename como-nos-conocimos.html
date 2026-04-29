@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo nos conocimos - Página para mi socio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="confetti"></div>
+  <div class="container">
+    <header>
+      <h1>Cómo nos conocimos</h1>
+      <p>La historia de cómo pasaste de ser un desconocido a ser mi hermano, un lazo que trasciende el tiempo.</p>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="poemas.html">Poemas</a>
+        <a href="recuerdos.html">Recuerdos</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>De desconocido a hermano</h2>
+      <p>En toda mi vida jamas crei que un desconocido llegsse a significar tanto para mi, parcero ud ha estado conmigo en las buenas y en las malas, ud dejo de ser mi amigo el mismo dia que no me hizo a un lado, el dia que me demostro que aunque todo se me venga hacia abajo no debo seder, ud me ha levantado demasidas veces manito, desde el fondo de mi pecho lo admiro bastante parcero, sin contar las tantas locuras que hemos hecho desde que nos conocemos claro esta .</p>
+      <p class="section-note">Aquí detallo los pasos que nos convirtieron en familia.</p>
+    </section>
+
+    <div class="grid">
+      <article class="card large-card">
+        <h3>El primer encuentro</h3>
+        <p>El día que nos cruzamos por primera vez, para mi fue algo raro, debido a lo ahuevado que eras e inluso me sorprendia lo despistado o inluso "bondadoso" que llegabas a ser, pero a pesar de eso ud logro llegar a un lugar distinto, logro demostrarme que aunque aveces te pasabas de estupido, usted tenia muchas cosas que yo tenia que aprende y asi fue como poco a poco ud me fue enseñando a ser alguien mejor y la cual es una funcion que incluso hoy en dia desarrollas.</p>
+      </article>
+      <article class="card">
+        <h3>Construyendo lazos</h3>
+        <p>aunque hablabamos poco, ud se fue acercando a mi de una manera algo chistosa parcero jaja, pero no significo nada debido a que en ese entonces no queria saber nada de nadie hasta el momento que me di cuenta que ese trio de enanos se aprovechaban de ti bro, quee fue cuando me meti a defenderte, desde ese entonces mi enfoque contigo vario a ser de un tono mas protector, despues a mas de recocha, hasta llegar al punto de ser mi confidente y poco despues significar mas que lo que significa la mayoria de mi familia .</p>
+      </article>
+      <article class="card">
+        <h3>De amigo a hermano</h3>
+        <p>Quien diria que vos, VOS manito llegase a significar tanto para una persona como yo, parcero ud paso por cosas similares a mi en variados ambitos, compartimos la misma neurona e incluso aveces la misma forma de pensar o actuar, ud se puede llegar a arrepentir de demasiadas cosas pero creame que gracias a ti soy el hombre que soy, amo de la manera que hago debido a tu intervencion, actuo y pienso de una manera distinta al arquetipo que deberia tener debido a mi familia y todo te lo debo a ti manito, disfruto demasiado pasar el rato con vos incluso hasta cuando nos damos puño, parcero ud no es mi amigo ud paso eso desde hace rato ud es mi hermano aunque la sangre no nos une....</p>
+      </article>
+    </div>
+  </div>
+  <script src="animaciones.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Crear elemento audio si no existe
+      let audio = document.querySelector('#global-audio');
+      if (!audio) {
+        audio = document.createElement('audio');
+        audio.id = 'global-audio';
+        audio.src = 'Mägo de Oz - Hoy Toca Ser Feliz - Letra.mp3';
+        audio.loop = true;
+        audio.volume = 0.5;
+        document.body.appendChild(audio);
+      }
+
+      // Restaurar tiempo si existe
+      const savedTime = localStorage.getItem('musicTime');
+      if (savedTime) {
+        audio.currentTime = parseFloat(savedTime);
+      }
+
+      // Guardar tiempo periódicamente
+      audio.addEventListener('timeupdate', () => {
+        if (!audio.paused) {
+          localStorage.setItem('musicTime', audio.currentTime);
+        }
+      });
+
+      // Verificar estado guardado
+      const musicPlaying = localStorage.getItem('musicPlaying') === 'true';
+      if (musicPlaying) {
+        audio.play().catch(e => console.log('Error reproduciendo:', e));
+      }
+    });
+  </script>
+</body>
+</html>

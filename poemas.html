@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poemas - Fiesta de cumpleaños</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="confetti"></div>
+  <div class="container">
+    <header>
+      <h1>Poemas</h1>
+      <p>Visualiza poemas predeterminados en recuadros animados al pulsar cada botón.</p>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="como-nos-conocimos.html">Cómo nos conocimos</a>
+        <a href="recuerdos.html">Recuerdos</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Página de poemas</h2>
+      <p>Usa los botones para mostrar cada poema predeterminado en un recuadro animado.</p>
+      <div class="poem-buttons">
+        <button class="poem-button" data-target="panel1">Poema 1</button>
+        <button class="poem-button" data-target="panel2">Poema 2</button>
+        <button class="poem-button" data-target="panel3">Poema 3</button>
+        <button class="poem-button" data-target="panel4">Poema 4</button>
+      </div>
+      <p class="section-note">Cada recuadro aparece con animación para que leas el poema cuando lo necesites.</p>
+    </section>
+
+    <div class="grid poem-panels">
+      <article class="card poem-panel" id="panel1">
+        <h3>Poema 1</h3>
+        <div class="poem-editor">En el mapa de mis días, yo era un barco a la deriva,
+golpeado por olas de duda, buscando una salida.
+Pero llegaste tú, no como un suave viento,
+sino como un faro gigante, firme en cada cimiento.
+
+Tu amistad no es un susurro, es un rugido que guía,
+una fuerza constante que cambió mi geografía.
+Gracias por estar, por ser el ancla y la llama,
+por demostrar que el destino se escribe con quien nos ama.
+¡Feliz cumpleaños, hermano de mil batallas!.</div>
+      </article>
+      <article class="card poem-panel" id="panel2">
+        <h3>Poema 2</h3>
+        <div class="poem-editor">Si el mundo se cae a pedazos y el cielo se torna gris,
+sé que cuento contigo para volver a ser feliz.
+Tu presencia es un escudo, una armadura de valor,
+que espanta los miedos y les quita el frío y el dolor.
+
+Todo cambió cuando entraste en mi realidad,
+pasamos de la nada a una eterna hermandad.
+No celebro un año más de tu vida, eso es poco decir,
+celebro la bendición de tenerte para poder vivir.
+¡Larga vida al rey de la lealtad!.
+        </div>
+      </article>
+      <article class="card poem-panel" id="panel3">
+        <h3>Poema 3</h3>
+        <div class="poem-editor">Tu sombra es gigante, pero nunca me deja a oscuras,
+me protege del sol y de las noches más puras.
+Eres el hermano que elegí, el guerrero sin temor,
+que le dio a mis días un nuevo y vibrante color.
+
+Que este día el universo retumbe en tu honor,
+por ser el amigo más firme, por ser el mejor.
+Gracias por cambiar mi mundo con solo tu existir,
+hoy y siempre, a tu lado, me sobra para persistir.
+¡Feliz nivel nuevo, parcero!.
+        </div>
+      </article>
+      <article class="card poem-panel" id="panel4">
+        <h3>Poema 4</h3>
+        <div class="poem-editor">Hay cruces de caminos que parecen azar o suerte,
+pero el nuestro fue un pacto de acero, sólido y fuerte.
+Me diste tu mano y me abriste las puertas de tu hogar,
+y el giro más grande fue a quien me pudiste presentar.
+
+Aunque con tu hermana las cosas no tomaron el rumbo esperado,
+agradezco ese encuentro por todo lo que me ha transformado.
+Gracias a ese puente que tendiste, descubrí el amor verdadero,
+a esa mujer que hoy amo y que es mi norte entero.
+Hoy soy quien soy porque tú fuiste el inicio de ese viaje,
+por la lealtad, por la historia y por tu enorme coraje.
+
+¡Gracias por ser el origen de mi mejor versión, hermano!.
+        </div>
+      </article>
+    </div>
+  </div>
+  <script src="animaciones.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('.poem-button');
+      const panels = document.querySelectorAll('.poem-panel');
+
+      function hideAllPanels() {
+        panels.forEach(panel => panel.classList.remove('active'));
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const target = document.getElementById(button.dataset.target);
+          if (!target) return;
+
+          const alreadyActive = target.classList.contains('active');
+          hideAllPanels();
+          if (!alreadyActive) {
+            target.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Crear elemento audio si no existe
+      let audio = document.querySelector('#global-audio');
+      if (!audio) {
+        audio = document.createElement('audio');
+        audio.id = 'global-audio';
+        audio.src = 'Mägo de Oz - Hoy Toca Ser Feliz - Letra.mp3';
+        audio.loop = true;
+        audio.volume = 0.5;
+        document.body.appendChild(audio);
+      }
+
+      // Restaurar tiempo si existe
+      const savedTime = localStorage.getItem('musicTime');
+      if (savedTime) {
+        audio.currentTime = parseFloat(savedTime);
+      }
+
+      // Guardar tiempo periódicamente
+      audio.addEventListener('timeupdate', () => {
+        if (!audio.paused) {
+          localStorage.setItem('musicTime', audio.currentTime);
+        }
+      });
+
+      // Verificar estado guardado
+      const musicPlaying = localStorage.getItem('musicPlaying') === 'true';
+      if (musicPlaying) {
+        audio.play().catch(e => console.log('Error reproduciendo:', e));
+      }
+    });
+  </script>
+</body>
+</html>
